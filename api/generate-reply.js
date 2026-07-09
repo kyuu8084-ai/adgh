@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.status(405).json({ error: "Method not allowed" });
     return;
@@ -23,7 +23,7 @@ Môn học: ${subjectName}.
 Yêu cầu: Trả lời ngắn gọn (dưới 80 từ), đúng trọng tâm, giọng văn thân thiện, khích lệ.
 Câu hỏi của học sinh: "${postContent}"`;
 
-    const parts: any[] = [{ text: prompt }];
+    const parts = [{ text: prompt }];
 
     if (attachments && Array.isArray(attachments)) {
       for (const att of attachments) {
@@ -50,7 +50,7 @@ Câu hỏi của học sinh: "${postContent}"`;
     res.status(200).json({
       reply: response.text || "Hmm, câu này khó quá, để mình suy nghĩ thêm chút nhé!",
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error("Gemini API Detailed Error:", error);
     if (error && error.message && error.message.includes("429")) {
       res.status(200).json({ reply: "AI đang quá tải do nhiều bạn hỏi quá, vui lòng đợi 1 phút nhé!" });
